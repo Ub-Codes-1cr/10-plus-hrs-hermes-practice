@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Trip Builder</title>
+<style>
+  :root {
+    --bg:#0b0f17; --panel:#111827; --line:#233247; --orange:#ff6a00; --cyan:#53d6e8;
+    --text:#e8edf5; --muted:#93a4bb; --good:#63e6a5; --bad:#ff7b7b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:"Segoe UI",Arial,sans-serif; min-height:100vh; }
+  .wrap { max-width:1060px; margin:0 auto; padding:26px 20px 60px; }
+  header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:6px;}
+  h1 { font-size:26px; letter-spacing:.5px; }
+  h1 span { color:var(--orange); }
+  .tag { font-family:Consolas,monospace; font-size:12px; color:var(--muted); }
+  .progress { display:flex; gap:8px; margin:14px 0 22px; }
+  .pstep { flex:1; text-align:center; font-family:Consolas,monospace; font-size:12px; color:var(--muted); padding:7px 0; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+  .pstep.on { border-color:var(--orange); color:var(--orange); }
+  .pstep.done { border-color:var(--good); color:var(--good); }
+  .step { display:none; }
+  .step.on { display:block; }
+  h2 { font-size:22px; margin-bottom:6px; }
+  .hint { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .ccard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 14px; cursor:pointer; text-align:center; }
+  .ccard:hover { border-color:var(--cyan); }
+  .ccard.on { border-color:var(--orange); box-shadow:0 0 0 1px var(--orange); }
+  .ccard b { display:block; font-size:17px; }
+  .ccard small { color:var(--muted); font-size:12.5px; }
+  label { display:block; font-size:13.5px; color:var(--muted); margin:16px 0 6px; }
+  input[type=number], input[type=text], select {
+    width:100%; background:var(--panel); color:var(--text); border:1px solid var(--line);
+    border-radius:10px; padding:11px 13px; font-size:16px; outline:none;
+  }
+  input:focus, select:focus { border-color:var(--cyan); }
+  input[type=range] { width:100%; accent-color: var(--orange); }
+  .split { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+  .btns { display:flex; justify-content:space-between; margin-top:26px; }
+  button { font-family:inherit; font-size:15px; font-weight:600; border-radius:10px; padding:11px 22px; cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--text); }
+  button.primary { background:var(--orange); border-color:var(--orange); color:#16100b; }
+  button.primary:disabled { opacity:.35; cursor:not-allowed; }
+  button:hover:not(:disabled) { border-color:var(--cyan); }
+  .mapbox { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px; margin-bottom:16px; }
+  svg { width:100%; height:auto; display:block; }
+  .land { fill:#1c2a3f; stroke:#2c3f5c; stroke-width:1; }
+  .gridline { stroke:#16202f; stroke-width:.6; }
+  .dot { fill:var(--cyan); }
+  .dot.on { fill:var(--orange); }
+  .dotlabel { fill:var(--text); font-size:11px; font-family:Consolas,monospace; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 4px; }
+  .chip { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:7px 14px; font-size:13.5px; cursor:pointer; }
+  .chip:hover { border-color:var(--cyan); }
+  .chip.on { border-color:var(--orange); background:rgba(255,106,0,.12); }
+  .chip small { color:var(--muted); }
+  .vnote { display:block; font-size:12px; color:var(--cyan); margin-top:3px; }
+  .stylecard { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; cursor:pointer; }
+  .stylecard.on { border-color:var(--orange); box-shadow:0 0 0 1px var(--orange); }
+  .stylecard .price { font-family:Consolas,monospace; font-size:20px; color:var(--cyan); margin-top:6px; }
+  .itblock { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
+  .itblock b { color:var(--cyan); }
+  table { width:100%; border-collapse:collapse; margin-top:8px; }
+  th,td { border:1px solid var(--line); padding:8px 12px; font-size:14.5px; text-align:left; }
+  th { background:#16202f; color:var(--cyan); font-weight:600; }
+  td.r, th.r { text-align:right; font-family:Consolas,monospace; }
+  tr.total td { color:var(--orange); font-weight:700; }
+  .verdict { border-radius:12px; padding:16px 20px; margin-top:16px; font-size:17px; font-weight:600; }
+  .verdict.ok { background:rgba(99,230,165,.1); border:1px solid var(--good); color:var(--good); }
+  .verdict.over { background:rgba(255,123,123,.1); border:1px solid var(--bad); color:var(--bad); }
+  .est { font-family:Consolas,monospace; font-size:11px; color:#ffb37a; border:1px solid #7a3d12; border-radius:12px; padding:0 8px; margin-left:6px; }
+  .disclaimer { margin-top:22px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; line-height:1.5; }
+  .warnline { color:var(--bad); font-size:14px; margin-top:10px; display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dream Trip <span>Builder</span></h1>
+    <div class="tag">5-step wizard · works offline · all figures are planning estimates</div>
+  </header>
+
+  <div class="progress">
+    <div class="pstep on" id="p1">1 · PASSPORT</div>
+    <div class="pstep" id="p2">2 · BUDGET</div>
+    <div class="pstep" id="p3">3 · CITIES</div>
+    <div class="pstep" id="p4">4 · STYLE</div>
+    <div class="pstep" id="p5">5 · PLAN</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step on" id="s1">
+    <h2>Which passport will you travel on?</h2>
+    <p class="hint">Visa notes later in the wizard depend on this. Guidelines only — always verify with official sources.</p>
+    <div class="cards" id="passportCards"></div>
+    <div class="btns"><span></span><button class="primary" id="n1" disabled>Next: Budget →</button></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="s2">
+    <h2>Budget, length and month</h2>
+    <p class="hint">Set what you're comfortable spending in total, including flights.</p>
+    <div class="split">
+      <div>
+        <label>Currency</label>
+        <select id="currency">
+          <option value="USD">$ USD</option>
+          <option value="INR">₹ INR</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+      </div>
+      <div>
+        <label>Total budget (in that currency)</label>
+        <input type="number" id="budget" min="0" step="100" placeholder="e.g. 3000">
+      </div>
+      <div>
+        <label>Month of travel</label>
+        <select id="month">
+          <option value="1">January</option><option value="2">February</option>
+          <option value="3">March</option><option value="4">April</option>
+          <option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option>
+          <option value="9">September</option><option value="10">October</option>
+          <option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+    </div>
+    <label>Trip length: <span class="num" id="lenOut" style="color:var(--orange)">10 days</span></label>
+    <input type="range" id="tripLen" min="3" max="30" value="10">
+    <p class="warnline" id="warn2">Enter a budget greater than zero to continue.</p>
+    <div class="btns"><button id="b2">← Back</button><button class="primary" id="n2">Next: Cities →</button></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step" id="s3">
+    <h2>Pick destination cities <span class="muted" style="font-size:15px;">(tap up to 5)</span></h2>
+    <p class="hint">Daily cost is a mid-range estimate per person. Comfort level is a vibe label. Visa notes are guidelines for your passport — verify before booking.</p>
+    <div class="mapbox"><svg id="map" viewBox="0 0 1000 500"></svg></div>
+    <div id="cityGroups"></div>
+    <p class="warnline" id="warn3">Pick at least one city to continue.</p>
+    <div class="btns"><button id="b3">← Back</button><button class="primary" id="n3">Next: Style →</button></div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step" id="s4">
+    <h2>How do you like to travel?</h2>
+    <p class="hint">Average daily price below = average of your chosen cities, adjusted for your travel month. Per person, ground costs (stay + food + local transport + activities).</p>
+    <div class="cards" id="styleCards"></div>
+    <div class="btns"><button id="b4">← Back</button><button class="primary" id="n4">Build my plan →</button></div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step" id="s5">
+    <h2>Your itinerary &amp; budget</h2>
+    <div id="itinerary"></div>
+    <h2 style="margin-top:22px; font-size:19px;">Budget breakdown <span class="est">ALL ESTIMATES</span></h2>
+    <div id="budgetTable"></div>
+    <div id="verdict"></div>
+    <div class="btns">
+      <button id="b5">← Back</button>
+      <button id="restart">Start over</button>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Dream Trip Builder — a planning toy, not a travel agency. Every cost here is a rough planning estimate (mid-range baseline adjusted by travel style and season); real prices move daily. Visa notes are simplified guidelines for typical passport holders and change often — always confirm with the destination's official immigration site or an embassy before booking. Nothing here is booked, sent or published.
+  </p>
+</div>
+
+<script>
+"use strict";
+/* ---------- data ---------- */
+const RATES = { USD: 1, INR: 88, EUR: 0.92 }; // approx conversions, est
+const STYLE = [
+  { id:"backpacking", name:"Backpacking", mult:0.6, desc:"Hostels & guesthouses, street food, buses and trains" },
+  { id:"comfort", name:"Comfort", mult:1.0, desc:"3-star hotels, mix of local eats and restaurants, some taxis" },
+  { id:"luxury", name:"Luxury", mult:2.3, desc:"4-5 star stays, private transfers, fine dining, tours" }
+];
+const PASSPORTS = [
+  { id:"IN", name:"India", region:"SouthAsia" },
+  { id:"US", name:"United States", region:"NorthAmerica" },
+  { id:"GB", name:"United Kingdom", region:"Europe" },
+  { id:"DE", name:"Germany", region:"Europe" },
+  { id:"AE", name:"UAE", region:"MiddleEast" },
+  { id:"AU", name:"Australia", region:"Oceania" },
+  { id:"SG", name:"Singapore", region:"SEAsia" }
+];
+const SCHENGEN = ["FR","IT","ES","PT","NL","CZ","CH","IS"];
+// guideline matrix; anything missing falls back to the default line
+const VISA = {
+  IN: { SCHENGEN:"Embassy visa — apply 3–4 weeks ahead", TR:"e-Visa online", AE:"Visa on arrival / e-Visa", EG:"e-Visa online", MA:"e-Visa online", ZA:"Visa required — apply in advance", TH:"Visa-free ~60 days (rules updated 2024-25 — verify)", VN:"e-Visa online", ID:"Visa on arrival", SG:"Visa required — apply online", MY:"Visa-free 30 days", JP:"Visa-free ~90 days", KR:"Visa-free 90 days (K-ETA may apply)", NP:"Visa on arrival", LK:"ETA online", MV:"Visa on arrival 30 days", MX:"Visa-free if holding valid US/UK/CA/Schengen visa, else embassy", PE:"Visa-free 90 days", US:"B1/B2 visa — interview required", AU:"Visitor visa — online", NZ:"Visitor visa — online" },
+  US: { SCHENGEN:"Visa-free 90 days (ETIAS being introduced — check)", TR:"Visa-free 90 days", AE:"Visa on arrival", EG:"Visa on arrival / e-Visa", MA:"Visa-free 90 days", ZA:"Visa-free 90 days", TH:"Visa-free ~60 days", VN:"Visa-free 45 days", ID:"Visa on arrival", SG:"Visa-free 90 days", MY:"Visa-free 90 days", JP:"Visa-free 90 days", KR:"Visa-free 90 days (K-ETA)", NP:"Visa on arrival", LK:"ETA online", MV:"Visa on arrival 30 days", MX:"Visa-free 180 days", PE:"Visa-free 90 days", AU:"ETA — online", NZ:"NZeTA — online" },
+  GB: { SCHENGEN:"Visa-free 90 days", TR:"Visa-free 90 days", AE:"Visa on arrival", EG:"e-Visa online", MA:"Visa-free 90 days", ZA:"Visa-free 90 days", TH:"Visa-free ~60 days", VN:"Visa-free 45 days", ID:"Visa on arrival", SG:"Visa-free 90 days", MY:"Visa-free 90 days", JP:"Visa-free 90 days", KR:"Visa-free 90 days (K-ETA)", NP:"Visa on arrival", LK:"ETA online", MV:"Visa on arrival 30 days", US:"Visa-free 90 days (ESTA)", MX:"Visa-free 180 days", PE:"Visa-free 90 days", AU:"ETA — online", NZ:"NZeTA — online" },
+  DE: { SCHENGEN:"Home region — no visa", TR:"Visa-free 90 days", AE:"Visa on arrival", EG:"Visa on arrival / e-Visa", MA:"Visa-free 90 days", ZA:"Visa-free 90 days", TH:"Visa-free ~60 days", VN:"Visa-free 45 days", ID:"Visa on arrival", SG:"Visa-free 90 days", MY:"Visa-free 90 days", JP:"Visa-free 90 days", KR:"Visa-free 90 days", NP:"Visa on arrival", LK:"ETA online", MV:"Visa on arrival 30 days", US:"Visa-free 90 days (ESTA)", MX:"Visa-free 180 days", PE:"Visa-free 90 days", AU:"ETA — online", NZ:"NZeTA — online" },
+  AE: { SCHENGEN:"Visa required — via embassy/VFS", TR:"e-Visa / check nationality rules", AE:"—", EG:"Visa required", MA:"Visa required", ZA:"Visa required", TH:"Visa on arrival", VN:"e-Visa online", ID:"Visa on arrival", SG:"Visa required", MY:"e-Visa / visa required", JP:"Visa required", KR:"Visa required (K-ETA)", NP:"Visa on arrival", LK:"ETA online", MV:"Visa on arrival 30 days", US:"B1/B2 visa — interview required", MX:"Visa required", PE:"Visa required", AU:"Visitor visa — online", NZ:"Visitor visa — online" },
+  AU: { SCHENGEN:"Visa-free 90 days (ETIAS being introduced — check)", TR:"Visa-free 90 days", AE:"Visa on arrival", EG:"e-Visa online", MA:"Visa-free 90 days", ZA:"Visa-free 90 days", TH:"Visa-free ~60 days", VN:"e-Visa online", ID:"Visa on arrival", SG:"Visa-free 90 days", MY:"Visa-free 90 days", JP:"Visa-free 90 days", KR:"Visa-free 90 days (K-ETA)", NP:"Visa on arrival", LK:"ETA online", MV:"Visa on arrival 30 days", US:"Visa-free 90 days (ESTA)", MX:"Visa-free 180 days", PE:"Visa-free 90 days", AU:"—", NZ:"NZeTA — online" },
+  SG: { SCHENGEN:"Visa required — via embassy/VFS", TR:"e-Visa online", AE:"Visa on arrival", EG:"Visa required", MA:"Visa required", ZA:"Visa required", TH:"Visa-free short stay (verify duration)", VN:"Visa-free short stay (verify duration)", ID:"Visa on arrival", MY:"Visa-free 90 days", JP:"Visa-free 90 days", KR:"Visa-free 90 days (K-ETA)", NP:"Visa on arrival", LK:"Visa-free short stay", MV:"Visa on arrival 30 days", US:"Visa-free 90 days (ESTA)", MX:"Visa required", PE:"Visa-free 90 days", AU:"ETA — online", NZ:"NZeTA — online" }
+};
+const VISA_DEFAULT = "Verify with the embassy — rules change often";
+const CITIES = [
+  { id:"paris", name:"Paris", cc:"FR", country:"France", region:"Europe", lat:48.86, lon:2.35, daily:140, peak:[6,7,8] },
+  { id:"rome", name:"Rome", cc:"IT", country:"Italy", region:"Europe", lat:41.9, lon:12.5, daily:120, peak:[5,6,7,8,9] },
+  { id:"barcelona", name:"Barcelona", cc:"ES", country:"Spain", region:"Europe", lat:41.39, lon:2.17, daily:120, peak:[5,6,7,8,9] },
+  { id:"lisbon", name:"Lisbon", cc:"PT", country:"Portugal", region:"Europe", lat:38.72, lon:-9.14, daily:100, peak:[6,7,8] },
+  { id:"amsterdam", name:"Amsterdam", cc:"NL", country:"Netherlands", region:"Europe", lat:52.37, lon:4.9, daily:150, peak:[6,7,8] },
+  { id:"prague", name:"Prague", cc:"CZ", country:"Czechia", region:"Europe", lat:50.08, lon:14.44, daily:90, peak:[6,7,8] },
+  { id:"zurich", name:"Zurich", cc:"CH", country:"Switzerland", region:"Europe", lat:47.37, lon:8.54, daily:190, peak:[6,7,8,12] },
+  { id:"reykjavik", name:"Reykjavik", cc:"IS", country:"Iceland", region:"Europe", lat:64.15, lon:-21.94, daily:150, peak:[6,7,8] },
+  { id:"istanbul", name:"Istanbul", cc:"TR", country:"Türkiye", region:"MiddleEast", lat:41.0, lon:28.98, daily:70, peak:[4,5,6,9,10] },
+  { id:"dubai", name:"Dubai", cc:"AE", country:"UAE", region:"MiddleEast", lat:25.2, lon:55.27, daily:130, peak:[11,12,1,2] },
+  { id:"cairo", name:"Cairo", cc:"EG", country:"Egypt", region:"Africa", lat:30.04, lon:31.24, daily:50, peak:[10,11,3,4] },
+  { id:"marrakesh", name:"Marrakesh", cc:"MA", country:"Morocco", region:"Africa", lat:31.63, lon:-7.99, daily:60, peak:[3,4,10,11] },
+  { id:"capetown", name:"Cape Town", cc:"ZA", country:"South Africa", region:"Africa", lat:-33.92, lon:18.42, daily:70, peak:[11,12,1,2] },
+  { id:"bangkok", name:"Bangkok", cc:"TH", country:"Thailand", region:"SEAsia", lat:13.76, lon:100.5, daily:55, peak:[11,12,1,2] },
+  { id:"chiangmai", name:"Chiang Mai", cc:"TH", country:"Thailand", region:"SEAsia", lat:18.79, lon:98.98, daily:40, peak:[11,12,1,2] },
+  { id:"hanoi", name:"Hanoi", cc:"VN", country:"Vietnam", region:"SEAsia", lat:21.03, lon:105.85, daily:45, peak:[10,11,2,3] },
+  { id:"danang", name:"Da Nang", cc:"VN", country:"Vietnam", region:"SEAsia", lat:16.05, lon:108.2, daily:45, peak:[2,3,4,5] },
+  { id:"bali", name:"Bali", cc:"ID", country:"Indonesia", region:"SEAsia", lat:-8.65, lon:115.22, daily:50, peak:[5,6,7,8,9] },
+  { id:"singapore", name:"Singapore", cc:"SG", country:"Singapore", region:"SEAsia", lat:1.35, lon:103.82, daily:110, peak:[] },
+  { id:"kl", name:"Kuala Lumpur", cc:"MY", country:"Malaysia", region:"SEAsia", lat:3.14, lon:101.69, daily:55, peak:[12,1] },
+  { id:"tokyo", name:"Tokyo", cc:"JP", country:"Japan", region:"EastAsia", lat:35.68, lon:139.69, daily:120, peak:[3,4,10,11] },
+  { id:"seoul", name:"Seoul", cc:"KR", country:"South Korea", region:"EastAsia", lat:37.57, lon:126.98, daily:95, peak:[3,4,9,10] },
+  { id:"kathmandu", name:"Kathmandu", cc:"NP", country:"Nepal", region:"SouthAsia", lat:27.72, lon:85.32, daily:35, peak:[10,11,3,4] },
+  { id:"colombo", name:"Colombo", cc:"LK", country:"Sri Lanka", region:"SouthAsia", lat:6.93, lon:79.86, daily:40, peak:[12,1,2] },
+  { id:"male", name:"Malé & Maldives", cc:"MV", country:"Maldives", region:"SouthAsia", lat:4.18, lon:73.51, daily:180, peak:[11,12,1,2,3,4] },
+  { id:"nyc", name:"New York", cc:"US", country:"United States", region:"NorthAmerica", lat:40.71, lon:-74.01, daily:180, peak:[6,7,8,12] },
+  { id:"mexico", name:"Mexico City", cc:"MX", country:"Mexico", region:"LatinAmerica", lat:19.43, lon:-99.13, daily:65, peak:[3,4,10,11] },
+  { id:"cusco", name:"Cusco", cc:"PE", country:"Peru", region:"LatinAmerica", lat:-13.53, lon:-71.97, daily:55, peak:[5,6,7,8] },
+  { id:"sydney", name:"Sydney", cc:"AU", country:"Australia", region:"Oceania", lat:-33.87, lon:151.21, daily:130, peak:[12,1,2] },
+  { id:"queenstown", name:"Queenstown", cc:"NZ", country:"New Zealand", region:"Oceania", lat:-45.03, lon:168.66, daily:120, peak:[12,1,2,6,7] }
+];
+const FLIGHTS = {
+  SouthAsia:{Europe:550,MiddleEast:250,Africa:500,SEAsia:180,EastAsia:280,SouthAsia:100,NorthAmerica:900,LatinAmerica:1200,Oceania:700},
+  Europe:{Europe:150,MiddleEast:300,Africa:400,SEAsia:650,EastAsia:700,SouthAsia:500,NorthAmerica:650,LatinAmerica:900,Oceania:1100},
+  NorthAmerica:{Europe:600,MiddleEast:900,Africa:1100,SEAsia:850,EastAsia:800,SouthAsia:1000,NorthAmerica:200,LatinAmerica:400,Oceania:1300},
+  MiddleEast:{Europe:350,MiddleEast:100,Africa:350,SEAsia:350,EastAsia:450,SouthAsia:250,NorthAmerica:800,LatinAmerica:1100,Oceania:900},
+  SEAsia:{Europe:700,MiddleEast:450,Africa:700,SEAsia:120,EastAsia:300,SouthAsia:250,NorthAmerica:900,LatinAmerica:1400,Oceania:700},
+  Oceania:{Europe:1200,MiddleEast:1000,Africa:1300,SEAsia:600,EastAsia:600,SouthAsia:800,NorthAmerica:1100,LatinAmerica:1600,Oceania:250}
+};
+const MONTHS = ["","January","February","March","April","May","June","July","August","September","October","November","December"];
+const COMFORT = d => d < 50 ? "Backpacker favourite" : d < 90 ? "Easy mid-range" : d < 140 ? "Premium city" : "Splurge city";
+
+/* ---------- state ---------- */
+const S = { step:1, passport:null, currency:"USD", budget:0, days:10, month:7, cities:[], style:null };
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const toUSD = v => v / (RATES[S.currency] || 1);
+const fmt = usd => {
+  const v = usd * (RATES[S.currency] || 1);
+  const sym = S.currency === "INR" ? "₹" : S.currency === "EUR" ? "€" : "$";
+  return sym + Math.round(v).toLocaleString("en-IN");
+};
+const regionOf = cc => { const c = CITIES.find(x => x.cc === cc); return c ? c.region : "Europe"; };
+const visaFor = cc => { if (!S.passport) return "Pick a passport in step 1"; if (S.passport.id === cc) return "—"; const key = SCHENGEN.includes(cc) ? "SCHENGEN" : cc; return (VISA[S.passport.id] || {})[key] || VISA_DEFAULT; };
+const seasonMult = c => c.peak.includes(S.month) ? 1.25 : 1.0;
+const seasonNote = c => c.peak.length === 0 ? "year-round destination" : (c.peak.includes(S.month) ? "peak season — livelier, pricier" : "shoulder/off-peak — fewer crowds, often cheaper");
+
+/* ---------- step 1 ---------- */
+function renderPassports() {
+  $("passportCards").innerHTML = PASSPORTS.map(p =>
+    `<div class="ccard ${S.passport && S.passport.id === p.id ? "on" : ""}" data-pid="${p.id}"><b>${p.name}</b><small>${p.region} hub flights</small></div>`).join("");
+  $("passportCards").querySelectorAll(".ccard").forEach(el => el.onclick = () => {
+    S.passport = PASSPORTS.find(p => p.id === el.dataset.pid);
+    renderPassports(); renderCities(); $("n1").disabled = false;
+  });
+}
+
+/* ---------- step 2 ---------- */
+function initStep2() {
+  $("tripLen").oninput = e => { S.days = +e.target.value; $("lenOut").textContent = S.days + " days"; };
+  $("budget").oninput = e => {
+    S.budget = +e.target.value;
+    $("warn2").style.display = S.budget > 0 ? "none" : "block";
+    $("n2").disabled = !(S.budget > 0);
+  };
+  $("currency").onchange = e => { S.currency = e.target.value; };
+  $("month").onchange = e => { S.month = +e.target.value; };
+}
+
+/* ---------- step 3: map + chips ---------- */
+const LAND = {
+  na:[[-168,66],[-156,71],[-125,70],[-110,73],[-95,72],[-85,70],[-80,62],[-70,60],[-65,50],[-60,46],[-66,44],[-70,42],[-75,36],[-81,31],[-80,26],[-84,30],[-90,29],[-97,26],[-97,21],[-94,18],[-88,16],[-83,9],[-80,8],[-78,7],[-83,8],[-85,11],[-92,15],[-97,17],[-105,20],[-110,24],[-114,30],[-121,35],[-124,40],[-124,48],[-130,54],[-140,60],[-150,60],[-158,56],[-165,60]],
+  greenland:[[-58,64],[-52,60],[-45,60],[-40,64],[-32,68],[-25,70],[-20,74],[-30,78],[-45,80],[-58,76],[-68,72],[-60,68]],
+  sa:[[-77,7],[-70,11],[-63,10],[-60,8],[-52,5],[-50,0],[-44,-3],[-38,-6],[-35,-8],[-38,-13],[-40,-20],[-48,-25],[-53,-33],[-58,-38],[-62,-40],[-65,-45],[-68,-50],[-70,-54],[-72,-52],[-73,-45],[-73,-37],[-71,-30],[-70,-20],[-75,-15],[-80,-6],[-81,0],[-78,5]],
+  eurasia:[[-9,43],[-9,36],[-2,36],[3,40],[3,43],[7,44],[13,44],[16,41],[19,42],[22,37],[24,38],[26,40],[29,41],[33,45],[41,44],[50,42],[52,37],[48,30],[48,27],[55,25],[60,25],[57,20],[52,17],[45,13],[43,12],[52,15],[58,20],[62,25],[66,25],[70,20],[72,20],[76,8],[80,10],[80,16],[87,21],[90,22],[92,21],[95,16],[98,8],[100,3],[104,1],[106,10],[109,12],[108,16],[106,20],[110,21],[114,22],[118,24],[121,30],[122,37],[126,40],[129,35],[129,42],[135,44],[141,46],[141,53],[143,59],[153,59],[160,53],[162,50],[157,50],[155,55],[160,60],[163,62],[170,60],[179,65],[179,69],[170,70],[160,71],[150,72],[140,73],[130,72],[110,74],[95,76],[85,74],[75,72],[68,69],[60,69],[50,68],[40,66],[35,64],[30,62],[25,65],[20,70],[15,68],[12,65],[10,63],[5,62],[5,58],[8,57],[8,54],[4,52],[0,50],[-2,48],[-5,48],[-2,44]],
+  africa:[[-6,35],[0,37],[10,37],[12,33],[20,32],[25,32],[32,31],[34,28],[38,22],[39,15],[43,11],[51,12],[45,5],[41,-2],[40,-10],[36,-18],[35,-24],[32,-29],[27,-34],[20,-35],[18,-33],[15,-27],[12,-18],[13,-10],[9,-2],[9,4],[5,5],[-4,5],[-8,4],[-13,8],[-17,12],[-17,15],[-16,20],[-13,26],[-10,30]],
+  australia:[[114,-22],[113,-26],[115,-32],[118,-35],[124,-33],[130,-32],[136,-35],[140,-38],[147,-39],[150,-37],[153,-32],[153,-27],[150,-22],[146,-19],[142,-11],[136,-12],[132,-11],[129,-15],[126,-14],[122,-18]],
+  uk:[[-5,50],[-3,53],[-2,56],[-4,58],[-6,57],[-5,54],[-6,51]],
+  japan:[[130,31],[132,34],[136,35],[140,36],[141,40],[142,43],[145,44],[142,42],[140,38],[137,35],[133,34],[131,32]],
+  sumatra:[[95,5],[99,2],[104,-3],[106,-6],[102,-5],[97,1]],
+  borneo:[[109,1],[113,4],[117,6],[119,2],[116,-2],[112,-3]],
+  java:[[105,-6],[110,-7],[114,-8],[110,-8],[106,-7]],
+  newguinea:[[131,-1],[136,-2],[141,-3],[147,-6],[150,-9],[145,-8],[138,-7],[133,-4]],
+  nz:[[173,-35],[176,-38],[178,-38],[175,-41],[171,-44],[168,-46],[167,-45],[170,-42],[172,-38]],
+  madagascar:[[44,-12],[48,-14],[50,-17],[48,-22],[45,-25],[43,-22],[43,-16]]
+};
+const P = (lon,lat) => [ (lon+180)/360*1000, (90-lat)/180*500 ];
+function drawMap() {
+  let s = "";
+  for (let lon=-150; lon<=150; lon+=30) { const [x] = P(lon,0); s += `<line class="gridline" x1="${x}" y1="0" x2="${x}" y2="500"/>`; }
+  for (let lat=-60; lat<=80; lat+=30) { const [,y] = P(0,lat); s += `<line class="gridline" x1="0" y1="${y}" x2="1000" y2="${y}"/>`; }
+  for (const k in LAND) {
+    const pts = LAND[k].map(([lo,la]) => P(lo,la).map(v=>v.toFixed(1)).join(",")).join(" ");
+    s += `<polygon class="land" points="${pts}"/>`;
+  }
+  CITIES.forEach(c => {
+    const [x,y] = P(c.lon,c.lat);
+    const on = S.cities.some(id => id === c.id);
+    s += `<circle class="dot ${on?"on":""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?6:4}"><title>${c.name} — ${COMFORT(c.daily)} · ~$${c.daily}/day mid-range</title></circle>`;
+    if (on) s += `<text class="dotlabel" x="${(x+9).toFixed(1)}" y="${(y+4).toFixed(1)}">${c.name}</text>`;
+  });
+  $("map").innerHTML = s;
+}
+function renderCities() {
+  const groups = {};
+  CITIES.forEach(c => { (groups[c.region] = groups[c.region] || []).push(c); });
+  const order = ["Europe","MiddleEast","Africa","SEAsia","EastAsia","SouthAsia","NorthAmerica","LatinAmerica","Oceania"];
+  const names = { Europe:"Europe", MiddleEast:"Middle East", Africa:"Africa", SEAsia:"Southeast Asia", EastAsia:"East Asia", SouthAsia:"South Asia", NorthAmerica:"North America", LatinAmerica:"Latin America", Oceania:"Oceania" };
+  $("cityGroups").innerHTML = order.filter(g => groups[g]).map(g =>
+    `<label style="margin:14px 0 4px;">${names[g]}</label><div class="chips">` +
+    groups[g].map(c => {
+      const on = S.cities.includes(c.id);
+      const note = on ? `<span class="vnote">✓ visa (for your passport): ${visaFor(c.cc)}</span>` : "";
+      return `<span class="chip ${on?"on":""}" data-cid="${c.id}" title="${COMFORT(c.daily)} · ~$${c.daily}/day mid-range · ${seasonNote(c)}">${c.name} <small>~$${c.daily}/day · ${COMFORT(c.daily)}</small>${note}</span>`;
+    }).join("") + `</div>`)
+  .join("");
+  $("cityGroups").querySelectorAll(".chip").forEach(el => el.onclick = () => {
+    const id = el.dataset.cid;
+    if (S.cities.includes(id)) S.cities = S.cities.filter(x => x !== id);
+    else { if (S.cities.length >= 5) return; S.cities.push(id); }
+    drawMap(); renderCities();
+    $("warn3").style.display = S.cities.length ? "none" : "block";
+    $("n3").disabled = !S.cities.length;
+  });
+  drawMap();
+  $("warn3").style.display = S.cities.length ? "none" : "block";
+  $("n3").disabled = !S.cities.length;
+}
+
+/* ---------- step 4 ---------- */
+function renderStyles() {
+  const sel = S.cities.map(id => CITIES.find(c => c.id === id));
+  const avgBase = sel.reduce((a,c) => a + c.daily, 0) / sel.length;
+  const avgSeason = sel.reduce((a,c) => a + c.daily * seasonMult(c), 0) / sel.length;
+  $("styleCards").innerHTML = STYLE.map(st =>
+    `<div class="stylecard ${S.style === st.id ? "on" : ""}" data-sid="${st.id}">
+       <b style="font-size:17px;">${st.name}</b>
+       <p class="muted" style="font-size:13.5px; margin-top:4px;">${st.desc}</p>
+       <div class="price">${fmt(avgSeason * st.mult)}<span style="font-size:12px; color:var(--muted);"> /day avg <span class="est">EST</span></span></div>
+     </div>`).join("");
+  $("styleCards").querySelectorAll(".stylecard").forEach(el => el.onclick = () => {
+    S.style = el.dataset.sid; renderStyles();
+  });
+}
+
+/* ---------- step 5 ---------- */
+function buildPlan() {
+  const sel = S.cities.map(id => CITIES.find(c => c.id === id));
+  const st = STYLE.find(x => x.id === S.style);
+  const n = S.days;
+  // distribute nights round-robin
+  const nights = sel.map(() => 0);
+  for (let i = 0; i < n; i++) nights[i % sel.length]++;
+  // ground cost
+  let ground = 0;
+  const rows = sel.map((c, i) => {
+    const sm = seasonMult(c), eff = c.daily * sm * st.mult;
+    const cost = eff * nights[i];
+    ground += cost;
+    return `<tr><td><b>${c.name}</b>, ${c.country} · <span class="muted">${seasonNote(c)}</span><br><span class="muted" style="font-size:12.5px;">visa note: ${visaFor(c.cc)}</span></td><td class="r">${nights[i]}</td><td class="r">${fmt(eff)}</td><td class="r">${fmt(cost)}</td></tr>`;
+  });
+  // flights: one round-trip est per unique country
+  const seen = {}; let flights = 0; const frows = [];
+  sel.forEach(c => {
+    if (seen[c.cc]) return; seen[c.cc] = 1;
+    const f = (FLIGHTS[S.passport.region] || {})[c.region] || 800;
+    flights += f;
+    frows.push(`<tr><td>✈ Round-trip flights → ${c.country} <span class="est">EST</span></td><td class="r">${fmt(f)}</td></tr>`);
+  });
+  const misc = ground * 0.06;
+  const total = ground + flights + misc;
+  const budgetUSD = toUSD(S.budget);
+  // itinerary blocks
+  let day = 1; const it = sel.map((c, i) => {
+    const d0 = day, d1 = day + nights[i] - 1; day = d1 + 1;
+    return `<div class="itblock"><b>Day ${d0}${nights[i] > 1 ? "–" + d1 : ""} · ${c.name}, ${c.country}</b><br>
+      <span class="muted" style="font-size:14.5px;">${nights[i]} night${nights[i] > 1 ? "s" : ""} · ${COMFORT(c.daily)} · ${seasonNote(c)} · visa: ${visaFor(c.cc)}<br>
+      Days here: wander the old centre, one paid attraction a day, food streets in the evening, one day-trip if staying 3+ nights. <span class="est">GENERIC TEMPLATE — TAILOR IT</span></span></div>`;
+  }).join("");
+  $("itinerary").innerHTML = `<p class="hint" style="margin-bottom:12px;">${n} days · ${sel.length} cit${sel.length > 1 ? "ies" : "y"} · ${st.name} style · travelling in ${MONTHS[S.month]} on a ${S.passport.name} passport.</p>` + it;
+  $("budgetTable").innerHTML = `<table><tr><th>Item</th><th class="r">Nights</th><th class="r">Per day</th><th class="r">Subtotal</th></tr>
+    ${rows.join("")}
+    ${frows.join("")}
+    <tr><td>Insurance, SIM &amp; misc buffer (6%) <span class="est">EST</span></td><td></td><td></td><td class="r">${fmt(misc)}</td></tr>
+    <tr class="total"><td>TOTAL ESTIMATE</td><td class="r">${n}</td><td class="r">${fmt(total / n)}</td><td class="r">${fmt(total)}</td></tr></table>`;
+  const v = $("verdict");
+  if (budgetUSD >= total) {
+    const spare = budgetUSD - total;
+    v.className = "verdict ok";
+    v.innerHTML = `✓ You're within budget — total ${fmt(total)} vs ${fmt(S.budget)} budget. You have ${fmt(spare)} spare; consider ${Math.floor(spare / ((ground + flights + misc) / n))} extra day(s) or a nicer stay.`;
+  } else {
+    const over = total - budgetUSD;
+    const cut = Math.ceil(over / ((ground + flights + misc) / n));
+    v.className = "verdict over";
+    v.innerHTML = `✗ Over budget by ${fmt(over)} (total ${fmt(total)} vs ${fmt(S.budget)}). Try ${cut} fewer day(s), drop one city, or switch to a lighter style — then rebuild.`;
+  }
+}
+
+/* ---------- wizard plumbing ---------- */
+function go(n) {
+  if (n >= 3 && !S.cities.length) n = Math.min(n, 2);
+  S.step = n;
+  for (let i = 1; i <= 5; i++) {
+    $("s" + i).classList.toggle("on", i === n);
+    const p = $("p" + i);
+    p.classList.toggle("on", i === n);
+    p.classList.toggle("done", i < n);
+  }
+  if (n === 3) renderCities();
+  if (n === 4) { if (!S.style) S.style = "comfort"; renderStyles(); }
+  if (n === 5) buildPlan();
+  window.scrollTo(0, 0);
+}
+$("n1").onclick = () => go(2);
+$("n2").onclick = () => go(3);
+$("n3").onclick = () => go(4);
+$("n4").onclick = () => go(5);
+$("b2").onclick = () => go(1);
+$("b3").onclick = () => go(2);
+$("b4").onclick = () => go(3);
+$("b5").onclick = () => go(4);
+$("restart").onclick = () => {
+  S.passport = null; S.budget = 0; S.days = 10; S.month = 7; S.cities = []; S.style = null;
+  $("budget").value = ""; $("tripLen").value = 10; $("lenOut").textContent = "10 days";
+  $("n1").disabled = true; renderPassports(); go(1);
+};
+
+renderPassports();
+initStep2();
+drawMap();
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UB Codes — AI Automations for Bengaluru Businesses</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0b0f17; --panel: #111827; --line: #1f2b3d;
+    --orange: #ff6a00; --cyan: #53d6e8; --text: #e8edf5; --muted: #93a4bb;
+  }
+  body { background: var(--bg); font-family: "Segoe UI", Arial, sans-serif; color: var(--text); }
+  .slide {
+    width: 1280px; height: 720px; padding: 56px 72px 64px 72px;
+    page-break-after: always; position: relative; overflow: hidden;
+    background: radial-gradient(1100px 600px at 85% -10%, rgba(255,106,0,.10), transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, rgba(83,214,232,.07), transparent 55%), var(--bg);
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-family: Consolas, monospace; font-size: 15px; letter-spacing: 3px; color: var(--cyan); text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: 64px; line-height: 1.08; font-weight: 700; }
+  h2 { font-size: 40px; line-height: 1.15; font-weight: 700; margin-bottom: 18px; }
+  h3 { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+  p, li { font-size: 21px; line-height: 1.5; color: var(--text); }
+  .muted { color: var(--muted); }
+  .accent { color: var(--orange); } .cyan { color: var(--cyan); }
+  .row { display: flex; gap: 24px; flex: 1; min-height: 0; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 26px; flex: 1;
+  }
+  .card h3 { color: var(--orange); font-size: 22px; }
+  .card ul { list-style: none; }
+  .card li { font-size: 19px; padding: 5px 0 5px 24px; position: relative; }
+  .card li::before { content: "▸"; color: var(--cyan); position: absolute; left: 0; }
+  .est {
+    display: inline-block; font-family: Consolas, monospace; font-size: 12px; letter-spacing: 1px;
+    color: #ffb37a; border: 1px solid #7a3d12; border-radius: 20px; padding: 1px 9px;
+    background: rgba(255,106,0,.10); vertical-align: middle; margin-left: 8px; white-space: nowrap;
+  }
+  .price { font-family: Consolas, monospace; font-size: 34px; font-weight: 700; color: var(--cyan); }
+  .foot {
+    position: absolute; bottom: 22px; left: 72px; right: 72px; display: flex; justify-content: space-between;
+    font-family: Consolas, monospace; font-size: 13px; color: #5b6b82; border-top: 1px solid var(--line); padding-top: 10px;
+  }
+  .num { font-family: Consolas, monospace; color: var(--orange); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid var(--line); padding: 10px 14px; font-size: 19px; text-align: left; }
+  th { background: #16202f; color: var(--cyan); font-weight: 600; }
+  td.r, th.r { text-align: right; font-family: Consolas, monospace; }
+  .big { font-size: 30px; font-weight: 700; }
+  .before { color: #ff7b7b; } .after { color: #63e6a5; }
+  .arrow { color: var(--orange); font-size: 26px; }
+  .footer-note { font-size: 15px; color: var(--muted); margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 · Title -->
+<div class="slide">
+  <div style="margin:auto; text-align:center;">
+    <div class="kicker">UB CODES · AI AUTOMATION · BENGALURU</div>
+    <h1>Your business, running<br>while you <span class="accent">sleep</span>.</h1>
+    <p class="muted" style="margin-top:26px; font-size:24px;">AI automations for small businesses — set up on your own WhatsApp,<br>Gmail and Sheets. You stay in control. I build it, you own it.</p>
+    <p style="margin-top:34px; font-size:20px;"><span class="num">Sayed Ubada</span> · UB Codes · built in public at UB Agentic Labs</p>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>1 / 14</span></div>
+</div>
+
+<!-- SLIDE 2 · Who I am -->
+<div class="slide">
+  <div class="kicker">WHO I AM</div>
+  <h2>I don't sell automation decks.<br>I <span class="accent">run automations myself</span> — in public.</h2>
+  <div class="row" style="margin-top:10px;">
+    <div class="card">
+      <h3>UB Agentic Labs</h3>
+      <ul>
+        <li><span class="num">30-day</span> live challenge: AI agents running on my work <span class="num">24×30</span></li>
+        <li>My WhatsApp assistant writes posts, checks websites, remembers <span class="num">132</span> pages I host</li>
+        <li>Documented daily on YouTube — proof, not promises</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why that matters to you</h3>
+      <ul>
+        <li>I use the exact same tools on my own work first</li>
+        <li>You see what works <i>and</i> what broke — I publish both</li>
+        <li>Bengaluru-local: I can sit with you, on-site</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-note">Public trail: youtube.com/@ub.codes.1cr · github.com/ubada-devops</p>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>2 / 14</span></div>
+</div>
+
+<!-- SLIDE 3 · The problem -->
+<div class="slide">
+  <div class="kicker">THE PROBLEM</div>
+  <h2>Your best hours go to <span class="accent">repeat work</span>.</h2>
+  <div class="row">
+    <div class="card">
+      <h3>Every day, by hand</h3>
+      <ul>
+        <li>Replying to the same WhatsApp questions again and again</li>
+        <li>Chasing leads who never got a follow-up</li>
+        <li>Reminder calls for appointments and no-shows</li>
+        <li>Copy-pasting data into Sheets, invoices, reports</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What it really costs</h3>
+      <ul>
+        <li>Owner time burned on <span class="num">2–4 hours/day</span> of admin <span class="est">ILLUSTRATIVE ESTIMATE</span></li>
+        <li>Leads go cold in minutes — evenings and Sundays</li>
+        <li>Staff hired for tasks a system should do</li>
+        <li>Growth capped: more customers = more chaos</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-note">Every outcome figure in this deck is an illustrative estimate until measured in your Week-1 pilot (slide 13).</p>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>3 / 14</span></div>
+</div>
+
+<!-- SLIDE 4 · What AI automation is -->
+<div class="slide">
+  <div class="kicker">PLAIN ENGLISH</div>
+  <h2>What "AI automation" actually is.<br><span class="muted" style="font-size:26px;">Four parts. No jargon needed.</span></h2>
+  <div class="row" style="align-items:stretch;">
+    <div class="card" style="text-align:center;">
+      <div class="big cyan">1 · Trigger</div>
+      <p style="font-size:19px;" class="muted">A WhatsApp message arrives.<br>A form is filled.<br>9 AM on Monday.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="big cyan">2 · Brain</div>
+      <p style="font-size:19px;" class="muted">An AI helper reads it,<br>understands what's needed,<br>follows YOUR rules.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="big cyan">3 · Action</div>
+      <p style="font-size:19px;" class="muted">Replies, books, updates<br>your Sheet, sends the<br>invoice draft.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="big cyan">4 · Proof</div>
+      <p style="font-size:19px;" class="muted">Every step logged.<br>You can check any run,<br>any day.</p>
+    </div>
+  </div>
+  <p class="footer-note">Built on your own accounts (WhatsApp Business, Gmail, Google Sheets). You own everything.</p>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>4 / 14</span></div>
+</div>
+
+<!-- SLIDE 5 · Before/After 1 -->
+<div class="slide">
+  <div class="kicker">BEFORE → AFTER · 1 OF 3</div>
+  <h2>WhatsApp leads: <span class="accent">from 4 hours to 4 minutes</span>.</h2>
+  <div class="row">
+    <div class="card" style="border-left:4px solid #ff7b7b;">
+      <h3 style="color:#ff7b7b;">Before</h3>
+      <ul>
+        <li>Enquiry arrives on WhatsApp…</li>
+        <li>You answer between jobs — or forget</li>
+        <li>Price explained from scratch, every time</li>
+        <li>Details re-typed into a notebook/Sheet</li>
+        <li><span class="num">2–4 hrs/day</span> of typing <span class="est">EST</span></li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid #63e6a5;">
+      <h3 style="color:#63e6a5;">After</h3>
+      <ul>
+        <li>Instant, correct reply in seconds — <span class="num">24/7</span></li>
+        <li>Qualifier questions handled automatically</li>
+        <li>Lead lands in your Sheet, structured</li>
+        <li>Hot leads flagged for YOU to close</li>
+        <li>Your time: <span class="num">minutes/day</span> <span class="est">EST</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>5 / 14</span></div>
+</div>
+
+<!-- SLIDE 6 · Before/After 2 -->
+<div class="slide">
+  <div class="kicker">BEFORE → AFTER · 2 OF 3</div>
+  <h2>Appointments: <span class="accent">fewer empty chairs</span>.</h2>
+  <div class="row">
+    <div class="card" style="border-left:4px solid #ff7b7b;">
+      <h3 style="color:#ff7b7b;">Before</h3>
+      <ul>
+        <li>Bookings taken by phone, written in a diary</li>
+        <li>Staff call to remind — or nobody does</li>
+        <li>No-shows discovered when the chair stays empty</li>
+        <li>Slot never re-offered to waiting customers</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid #63e6a5;">
+      <h3 style="color:#63e6a5;">After</h3>
+      <ul>
+        <li>Automatic reminders on WhatsApp: <span class="num">T-24h</span> and <span class="num">T-2h</span></li>
+        <li>One-tap "Confirm / Reschedule" — slot re-offered instantly</li>
+        <li>Cancellations reopen the calendar automatically</li>
+        <li>Typical reported result: <span class="num">30–50% fewer no-shows</span> <span class="est">EST</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>6 / 14</span></div>
+</div>
+
+<!-- SLIDE 7 · Before/After 3 -->
+<div class="slide">
+  <div class="kicker">BEFORE → AFTER · 3 OF 3</div>
+  <h2>Monday paperwork: <span class="accent">done before you wake up</span>.</h2>
+  <div class="row">
+    <div class="card" style="border-left:4px solid #ff7b7b;">
+      <h3 style="color:#ff7b7b;">Before</h3>
+      <ul>
+        <li>Invoices typed one by one</li>
+        <li>Numbers pulled from 3 apps into one Sheet</li>
+        <li>The weekly summary written from memory</li>
+        <li>Mistakes found by customers, not by you</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid #63e6a5;">
+      <h3 style="color:#63e6a5;">After</h3>
+      <ul>
+        <li>Invoice drafts generated from your log — you approve</li>
+        <li>Daily numbers report on WhatsApp at <span class="num">8 AM</span></li>
+        <li>Weekly summary drafted with what changed and why</li>
+        <li>Human approval on every money step</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>7 / 14</span></div>
+</div>
+
+<!-- SLIDE 8 · The stack -->
+<div class="slide">
+  <div class="kicker">WHAT I SET UP</div>
+  <h2>Your stack. <span class="accent">Your accounts.</span> Nothing rented from me.</h2>
+  <div class="row">
+    <div class="card">
+      <h3>What connects</h3>
+      <ul>
+        <li>WhatsApp Business — the front door your customers already use</li>
+        <li>Google Sheets — your live register of everything</li>
+        <li>Google Calendar — bookings and reminders</li>
+        <li>Gmail — invoices, confirmations, reports</li>
+        <li>AI agents — the workers between them</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What you get</h3>
+      <ul>
+        <li>Setup on YOUR accounts — full ownership, always</li>
+        <li>One dashboard view: every automation, its last run, its result</li>
+        <li>Simple change requests — "also send this to my manager"</li>
+        <li>Local Bengaluru support, in person or on call</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>8 / 14</span></div>
+</div>
+
+<!-- SLIDE 9 · Live proof -->
+<div class="slide">
+  <div class="kicker">LIVE PROOF</div>
+  <h2>My own lab runs this stack — <span class="accent">right now</span>.</h2>
+  <div class="row">
+    <div class="card">
+      <h3>Running since Day 0</h3>
+      <ul>
+        <li>AI chats + agents on my work, <span class="num">24×30</span>, tracked in a <span class="num">500-task</span> board</li>
+        <li>WhatsApp assistant: posts written, sites safety-checked, <span class="num">132</span> hosted pages remembered</li>
+        <li>Rule I live by: <span class="cyan">"Show me a proof screenshot, or it didn't happen."</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>See it yourself</h3>
+      <ul>
+        <li>Day 0 & Day 1 videos — the whole story, public: <span class="num">700+ views</span> and counting</li>
+        <li>My build-in-public channel: <span class="num">youtube.com/@ub.codes.1cr</span></li>
+        <li>Code & notes: <span class="num">github.com/ubada-devops</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>9 / 14</span></div>
+</div>
+
+<!-- SLIDE 10 · ROI in rupees -->
+<div class="slide">
+  <div class="kicker">RETURN ON INVESTMENT · INDIAN RUPEES</div>
+  <h2>The maths, for a typical clinic. <span class="est">ALL FIGURES: ILLUSTRATIVE ESTIMATES</span></h2>
+  <table style="margin-top:6px;">
+    <tr><th>Monthly item</th><th class="r">Amount</th><th>How I got the number</th></tr>
+    <tr><td>Admin hours saved — <span class="num">~2 hrs/day × 26 days = 52 hrs</span></td><td class="r">₹15,600 value</td><td class="muted">Est: owner/staff time at ₹300/hr <span class="est">EST</span></td></tr>
+    <tr><td>No-shows reduced — <span class="num">4/month × ₹500</span> avg slot value</td><td class="r">₹2,000 value</td><td class="muted">Est: small-clinic slot price <span class="est">EST</span></td></tr>
+    <tr><td>Monthly running cost (retainer)</td><td class="r">− ₹6,999</td><td class="muted">My pricing, slide 11</td></tr>
+    <tr><td style="color:#63e6a5;"><b>Net gain per month, from month 2</b></td><td class="r" style="color:#63e6a5;"><b>≈ ₹10,600</b></td><td class="muted">Value − retainer <span class="est">EST</span></td></tr>
+  </table>
+  <div class="row" style="margin-top:16px; flex:0 0 auto;">
+    <div class="card" style="text-align:center;">
+      <div class="price">₹15,000</div><p style="font-size:17px;" class="muted">one-time setup —<br>recovered in ≈ 2 months of net gain <span class="est">EST</span></p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="price">₹1.27 L</div><p style="font-size:17px;" class="muted">projected 12-month net gain <span class="est">EST</span><br>(₹10,600 × 12)</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="price">Week 1</div><p style="font-size:17px;" class="muted">we measure YOUR real numbers<br>in the pilot — then this slide uses them</p>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru — all outcome figures are illustrative estimates; pricing is my offer</span><span>10 / 14</span></div>
+</div>
+
+<!-- SLIDE 11 · Pricing -->
+<div class="slide">
+  <div class="kicker">PRICING — MY OFFER</div>
+  <h2>Simple: <span class="accent">one setup fee, one monthly retainer</span>.</h2>
+  <div class="row">
+    <div class="card" style="text-align:center;">
+      <h3>Setup — once</h3>
+      <div class="price">₹15,000</div>
+      <ul style="text-align:left; margin-top:12px;">
+        <li>Audit + pick your top <span class="num">2</span> automations</li>
+        <li>Built, tested and live on your accounts</li>
+        <li>Your team trained (30-min walkthrough)</li>
+      </ul>
+    </div>
+    <div class="card" style="text-align:center; border-color: var(--orange);">
+      <h3>Run & improve — monthly</h3>
+      <div class="price">₹6,999<span style="font-size:18px; color:var(--muted);">/mo</span></div>
+      <ul style="text-align:left; margin-top:12px;">
+        <li>Monitoring + same-day fixes</li>
+        <li><span class="num">1 change/refinement</span> every month</li>
+        <li>Monthly numbers report — real ones, not estimates</li>
+        <li>Cancel anytime, everything stays yours</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-note">Extra automations beyond the first two: quoted per piece before any work starts. No hidden charges.</p>
+  <div class="foot"><span>UB Codes · Bengaluru — pricing is my offer, not an industry statistic</span><span>11 / 14</span></div>
+</div>
+
+<!-- SLIDE 12 · Control & safety -->
+<div class="slide">
+  <div class="kicker">YOUR CONTROL</div>
+  <h2>"What if it does something wrong?"<br><span class="muted" style="font-size:26px;">It asks first. Everything is logged. You can stop it all.</span></h2>
+  <div class="row">
+    <div class="card">
+      <h3>Asks before it acts</h3>
+      <ul>
+        <li>Money steps and messages to customers: human approval by default</li>
+        <li>You set the rules once — it follows them</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Full proof trail</h3>
+      <ul>
+        <li>Every run logged: what came in, what it did, what it sent</li>
+        <li>My standing rule: <span class="cyan">"Done" is a claim. Proof is a screenshot.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Yours, and stoppable</h3>
+      <ul>
+        <li>Runs on your accounts — no lock-in to me</li>
+        <li>One switch pauses everything, any time</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>12 / 14</span></div>
+</div>
+
+<!-- SLIDE 13 · First 14 days -->
+<div class="slide">
+  <div class="kicker">HOW WE START</div>
+  <h2>First 14 days: <span class="accent">small, measured, real</span>.</h2>
+  <div class="row">
+    <div class="card">
+      <h3>Day 1–2 · Audit</h3>
+      <ul>
+        <li>I sit with you (or on call) and map your repeat work</li>
+        <li>We pick the <span class="num">2</span> highest-pain automations</li>
+        <li>We write down today's numbers — the "before"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Day 3–7 · Build</h3>
+      <ul>
+        <li>Automation #1 live on your WhatsApp/Sheets</li>
+        <li>You test it on real customers, with approval gates on</li>
+        <li>Fixes same-day while we're in setup</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Day 8–14 · Prove</h3>
+      <ul>
+        <li>Automation #2 live; both monitored</li>
+        <li>Numbers report: hours saved, replies sent, no-shows avoided</li>
+        <li>You decide — continue, adjust, or stop. Deck's estimates get replaced by your real numbers.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>UB Codes · Bengaluru</span><span>13 / 14</span></div>
+</div>
+
+<!-- SLIDE 14 · Next step -->
+<div class="slide">
+  <div style="margin:auto; text-align:center;">
+    <div class="kicker">NEXT STEP</div>
+    <h1 style="font-size:56px;">Free 30-minute audit.<br><span class="accent">Bring your busiest day.</span></h1>
+    <p class="muted" style="margin-top:24px; font-size:22px;">We'll map your repeat work live and you'll leave with a plan —<br>whether you hire me or not.</p>
+    <p style="margin-top:34px; font-size:24px;"><span class="num">WhatsApp: +91 74839 56344</span></p>
+    <p style="margin-top:12px; font-size:19px;" class="muted">Sayed Ubada · UB Codes · Bengaluru<br>youtube.com/@ub.codes.1cr · github.com/ubada-devops · syed-ubada.vercel.app</p>
+  </div>
+  <div class="foot"><span>UB Codes · AI Automations · Bengaluru</span><span>14 / 14</span></div>
+</div>
+
+</body>
+</html>

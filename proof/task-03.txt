@@ -1,0 +1,5 @@
+Task 03: Tour the desktop settings
+Date: 2026-12-08
+Result:
+- Updated Hermes Desktop via About & Updates ("Update now", Every commit channel)
+- Toured Settings and main sidebar pages (Provider/Model, Themes, Personality, API Keys, Connections/MCP, Agents, Routines, Hermes Market)

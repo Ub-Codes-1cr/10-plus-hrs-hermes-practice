@@ -1,0 +1,6 @@
+Task 02: Pick a model and connect an OpenRouter key
+Date: 2026-12-08
+Result:
+- Provider: OpenRouter
+- Limit: $50 monthly reset limit configured on OpenRouter
+- Model status: GLM ready (confirmed by user; key entered in Hermes Settings only, never in chat)

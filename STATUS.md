@@ -1,0 +1,37 @@
+# Hermes Practice Status
+
+| #   | Task Name                                    | Type            | Status  | Proof File                                | Blockers / Notes                                                                    |
+| --- | -------------------------------------------- | --------------- | ------- | ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| 01  | Get the new desktop build                    | Free            | passed  | proof/task-01.jpg                         | Hermes Desktop `v1.0.0` with redesigned interface                                   |
+| 02  | Pick a model and connect an OpenRouter key   | Key             | passed  | proof/task-02.txt                         | OpenRouter connected (\$50 monthly limit), GLM ready                                |
+| 03  | Tour the desktop settings                    | Free            | passed  | proof/task-03.txt                         | Updated on Every commit channel & toured Settings                                   |
+| 04  | Connect Telegram                             | Key/Connector   | passed  | proof/task-04.txt                         | Connected manually; Task 05 needs free model/credits                                |
+| 05  | Send a test message from your phone          | Free            | passed  | proof/task-05.txt                         | Telegram replied: Dec 08, 2026 (Nemotron 3 Ultra)                                   |
+| 06  | Find the dashboard pages                     | Free            | passed  | proof/task-06.jpg                         | Toured sidebar & Hermes Market (`v1.0.0+20`, 6 plugins, 38 skills)                  |
+| 07  | Check the Machines page                      | Free            | passed  | proof/task-07.jpg                         | Verified Local machine, This device CONNECTED, + Add connection                     |
+| 08  | Run Hermes 24/7 on a rented server           | Paid (optional) | skipped | -                                         | Optional paid Hostinger VPS skipped (\$0 spent)                                     |
+| 09  | Browse Hermes Market and the skills hub      | Free            | passed  | proof/task-09.md                          | Listed creator skills & plugins by tier (screen recorded)                           |
+| 10  | Hacker News top 15 as a PDF                  | Free            | passed  | proof/hacker_news_top_15.pdf              | Hermes made MD/HTML; generated & verified PDF (125 KB)                              |
+| 11  | Last 12 YouTube thumbnails as a 4x3 grid     | Free            | passed  | proof/youtube_thumbnails_grid.png         | `@VarunMayya` 1280x540 PNG verified (`792 KB`)                                      |
+| 12  | Daily competitor report with parallel agents | Free            | passed  | proof/ai_companies_daily_report_final.pdf | xAI Grok OK; 3 hit 429 rate limits; routine `155f28d36bc5` scheduled                |
+| 13  | Daily 9 AM AI news brief that remembers      | Free            | passed  | proof/task-13.md                          | Skill + memory + 9 AM cron created; manual test passed (bg subagent URL warn)       |
+| 14  | Check that the brief does not repeat itself  | Free            | passed  | proof/task-14.md                          | Checked memory first; 5 fresh links returned, 10 tracked                            |
+| 15  | Analyze my channel and write a test script   | Free            | passed  | proof/task-15.md                          | Analyzed `@ub.codes.1cr`, wrote test script, saved `youtube-channel-analysis` skill |
+| 16  | Teach it your writing style                  | Free            | passed  | proof/task-16.md                          | Saved style to both Memory and User Profile                                         |
+| 17  | Confirm memory and skills were saved         | Free            | passed  | proof/task-17.md                          | Verified MEMORY.md (4 entries), USER.md (1), 2 skills from today                    |
+| 18  | Create a named agent with its own job        | Free            | passed  | proof/task-18.jpg                         | Created `scout` ("find new AI tools"), running GLM 5.3 Flash                        |
+| 19  | Three agents in one group chat               | Free            | passed  | proof/task-19.md                          | 3 agents + `Title Room` in `state.db`; Critic picked title & hook                   |
+| 20  | Fact-check what the agents invented          | Free            | passed  | proof/task-20.md                          | Verified 3 claims, flagged 2 unverified, rewrote title & hook                       |
+| 21  | Research with /goal and a saved report       | Free            | passed  | proof/hermes-agent-top10-videos.md        | Top 10 table + 3 gaps verified (`4.5 KB`)                                           |
+| 22  | Test a spend limit on a paid tool            | Paid (optional) | skipped | -                                         | Optional paid tool skipped (\$0 spent)                                              |
+| 23  | Lock a skill                                 | Free            | passed  | proof/task-23.md                          | Locked `youtube-channel-analysis` via NTFS deny ACE; read OK, write/del blocked     |
+| 24  | Turn a finished run into a skill             | Free            | passed  | proof/hermes-video-research-SKILL.md      | Saved `hermes-video-research` skill (`4.3 KB`) verified on disk                     |
+| 25  | Daily 7 AM trend radar                       | Free            | passed  | proof/task-25.md                          | Routine `3a14bc65bfae` (07:00 IST); 5 angles + unreadable sources logged            |
+| 26  | A seven-agent YouTube team                   | Free            | passed  | proof/task-26.md                          | All 7 agents READY + 5 cron jobs + `ub-codes-team` verified                         |
+| 27  | Build a Pomodoro timer app                   | Free            | passed  | proof/focus-timer.html                    | Single-file offline HTML verified (timer, tasks, streaks, ambient)                  |
+| 28  | Pitch deck for small businesses plus a PDF   | Free            | passed  | proof/ub-codes-ai-automation-pitch.pdf    | 14-slide HTML + PDF verified + top 5 Bengaluru client types                         |
+| 29  | One-person company plan                      | Free            | passed  | proof/task-29.md                          | 6-department org + 7-day starter pack                                               |
+| 30  | Lead triage agent every 15 minutes           | Key/Connector   | skipped | -                                         | Skipped by user                                                                     |
+| 31  | Find a local business and draft a pitch      | Free            | passed  | proof/dentist-outreach-indiranagar.pdf    | Dr C Jagadeesh clinic audit, demo site & 9-page PDF (drafts only)                   |
+| 32  | Dream Trip Builder web app                   | Free            | passed  | proof/dream-trip-builder.html             | Single-file 5-step wizard + SVG map verified (bug caught & fixed)                   |
+| 33  | Search X with an X Premium plan              | Paid (optional) | skipped | -                                         | Optional paid X Premium skipped (\$0 spent)                                         |

@@ -1,0 +1,10 @@
+Task 01: Get the new desktop build (fresh install on D: drive, main channel)
+Date: 2026-12-08
+Method: Official PowerShell installer (`https://hermes-agent.nousresearch.com/install.ps1 -Channel main -HermesHome D:\Hermes -InstallDir D:\Hermes\hermes-agent -NonInteractive`)
+Result:
+- Install complete: [main @ 4da9081ca7]
+- Binary: D:\Hermes\bin\hermes.exe
+- HermesHome: D:\Hermes
+- InstallDir: D:\Hermes\hermes-agent
+- Update channel for c6585f5b047045e5: main
+- Full commit: 4da9081ca72c55b8ec3d1611f8c900427ddd3946

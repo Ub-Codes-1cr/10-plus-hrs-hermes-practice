@@ -1,0 +1,5 @@
+Task 04: Connect Telegram
+Date: 2026-12-08
+Result:
+- User manually connected Telegram in Hermes.
+- Note: Phone trial (Task 05) hit "OpenRouter is out of credits" on the selected paid model.
