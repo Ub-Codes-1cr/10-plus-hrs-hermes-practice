@@ -43,3 +43,12 @@ Write a single paid-grade positioning line for `10-plus-hrs-hermes-practice` tha
 24. **Distribution** - List `10-plus-hrs-hermes-practice` on Product Hunt, GitHub Topics, Indie Hackers, AlternativeTo, and relevant niche directories; write one launch post tied to the Freebuff live URL and the HTML stack. **Specific angle:** agent workflow can be sold as a template, SaaS seat, or done-for-you setup.
 25. **30-day revenue test** - Run a 30-day experiment for `10-plus-hrs-hermes-practice`: target 100 landing visits, 10 email signups, 3 paid checkouts; publish the numbers in `docs/revenue-log.md` and double down on the highest-converting channel. **Specific angle:** HTML codebase with 74 tracked files (.md (51), .html (5), .jpg (5)) on `main`.
 <!-- /UB-MONEY-PLAN-2027 -->
+
+<!-- UB-PHASE2-2027 -->
+## Shipped Monetization Layer (Phase 2)
+
+- Interactive 60-second Pro demo: [site/demo.html](site/demo.html)
+- Plan/config + entitlement engine: [monetization/config.json](monetization/config.json), [monetization/entitlements.mjs](monetization/entitlements.mjs)
+- 25 dedicated changes mapped to files: [docs/25-changes-implemented.md](docs/25-changes-implemented.md)
+- Launch checklist: [PRODUCT-ROADMAP.md](PRODUCT-ROADMAP.md)
+<!-- /UB-PHASE2-2027 -->
